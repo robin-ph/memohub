@@ -1,0 +1,44 @@
+{
+  "version": "1.0",
+  "metadata": {
+    "projectId": "TWVtb0h1YiBEZW1v",
+    "projectName": "MemoHub Demo",
+    "author": "Antigravity Agent",
+    "timestamp": "2026-02-07T03:21:09.985Z"
+  },
+  "logic_aug": [
+    {
+      "id": "arch-001",
+      "type": "component",
+      "description": "Core VMA Manager (TypeScript/Python Hybrid)",
+      "payload": {
+        "languages": [
+          "ts",
+          "py"
+        ],
+        "storage": "JSON-based .memo files"
+      }
+    },
+    {
+      "id": "flow-001",
+      "type": "flow",
+      "description": "Incentive Lifecycle",
+      "payload": {
+        "steps": [
+          "Commit",
+          "Consensus",
+          "P2C Reward"
+        ]
+      }
+    }
+  ],
+  "micro_aug": [
+    {
+      "id": "fix-001",
+      "issue_description": "Missing directory error during VMA save",
+      "error_pattern": "ENOENT: no such file or directory",
+      "patch": "diff --git a/vma-core.ts b/vma-core.ts\n+ if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });",
+      "verification_command": "npm test"
+    }
+  ]
+}

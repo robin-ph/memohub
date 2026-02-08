@@ -1,0 +1,13 @@
+{
+    "name": "memohub-core",
+    "version": "1.0.0",
+    "type": "module",
+    "dependencies": {
+        "commander": "^14.0.3",
+        "ts-node": "^10.9.1",
+        "typescript": "^5.0.0"
+    },
+    "devDependencies": {
+        "@types/node": "^25.2.1"
+    }
+}

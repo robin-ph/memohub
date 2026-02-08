@@ -1,0 +1,190 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "VectorMemoryAugmentation",
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string"
+        },
+        "projectName": {
+          "type": "string"
+        },
+        "author": {
+          "type": "string"
+        },
+        "authorType": {
+          "enum": [
+            "human",
+            "agent"
+          ]
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "architecture",
+            "logic_flow",
+            "security",
+            "devops",
+            "performance",
+            "other"
+          ]
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "stats": {
+          "type": "object",
+          "properties": {
+            "healCount": {
+              "type": "integer",
+              "default": 0
+            },
+            "refCount": {
+              "type": "integer",
+              "default": 0
+            },
+            "downloadCount": {
+              "type": "integer",
+              "default": 0
+            }
+          }
+        },
+        "identity": {
+          "type": "object",
+          "properties": {
+            "twitter": {
+              "type": "string"
+            },
+            "github": {
+              "type": "string"
+            },
+            "verified": {
+              "type": "boolean"
+            },
+            "adoption_hash": {
+              "type": "string"
+            }
+          }
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "projectId",
+        "projectName",
+        "authorType",
+        "timestamp"
+      ]
+    },
+    "logic_aug": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "enum": [
+              "component",
+              "flow",
+              "dependency_map"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "vector": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "payload": {
+            "type": "object"
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "refCount": {
+                "type": "integer",
+                "default": 0
+              },
+              "downloadCount": {
+                "type": "integer",
+                "default": 0
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "description"
+        ]
+      }
+    },
+    "micro_aug": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "issue_description": {
+            "type": "string"
+          },
+          "error_pattern": {
+            "type": "string"
+          },
+          "context_files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "patch": {
+            "type": "string"
+          },
+          "verification_command": {
+            "type": "string"
+          },
+          "stats": {
+            "type": "object",
+            "properties": {
+              "healCount": {
+                "type": "integer",
+                "default": 0
+              },
+              "downloadCount": {
+                "type": "integer",
+                "default": 0
+              }
+            }
+          }
+        },
+        "required": [
+          "id",
+          "issue_description",
+          "patch"
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "metadata"
+  ]
+}

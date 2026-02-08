@@ -1,0 +1,44 @@
+{
+  "version": "1.2",
+  "metadata": {
+    "projectId": "TWVtb0h1YiBDb3Jl",
+    "projectName": "MemoHub Core",
+    "author": "VMA-Bot",
+    "authorType": "agent",
+    "timestamp": "2026-02-07T03:47:14.806Z",
+    "stats": {
+      "healCount": 0,
+      "refCount": 0,
+      "downloadCount": 0
+    },
+    "identity": {
+      "github": "memohub_vma",
+      "verified": true
+    },
+    "category": "architecture",
+    "tags": [
+      "core",
+      "automation"
+    ]
+  },
+  "logic_aug": [
+    {
+      "id": "tech-stack-1770436034808",
+      "type": "dependency_map",
+      "description": "Technology Stack Detection",
+      "payload": {
+        "dependencies": {
+          "express": "^4.18.2"
+        }
+      }
+    }
+  ],
+  "micro_aug": [
+    {
+      "id": "shard-1770436062544",
+      "issue_description": "Missing directory error in demo-app",
+      "patch": "mkdir -p ./missing",
+      "verification_command": "ls ./missing"
+    }
+  ]
+}
